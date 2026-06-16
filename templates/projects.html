@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Project Management</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/">Employees</a>
+
+    <a href="/projects">Projects</a>
+
+    <a href="/tasks">Tasks</a>
+
+</nav>
+
+<h1>Project Management</h1>
+
+<!-- ADD PROJECT -->
+
+<h2>Add Project</h2>
+
+<form action="/project/add" method="POST">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Project Name"
+        required>
+
+    <input
+        type="text"
+        name="description"
+        placeholder="Description">
+
+    <input
+        type="date"
+        name="start_date">
+
+    <input
+        type="date"
+        name="end_date">
+
+    <button type="submit">
+        Add Project
+    </button>
+
+</form>
+
+<!-- PROJECT TABLE -->
+
+<h2>Project List</h2>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Project</th>
+        <th>Description</th>
+        <th>Start Date</th>
+        <th>End Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for project in projects %}
+
+    <tr>
+
+        <form
+            action="/project/edit/{{ project.id }}"
+            method="POST">
+
+            <td>
+                {{ project.id }}
+            </td>
+
+            <td>
+
+                <a class="employee-link"
+                   href="/project/{{ project.id }}">
+
+                    View Details
+
+                </a>
+
+                <br><br>
+
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ project.name }}"
+                    required>
+
+            </td>
+
+            <td>
+
+                <input
+                    type="text"
+                    name="description"
+                    value="{{ project.description }}">
+
+            </td>
+
+            <td>
+
+                <input
+                    type="date"
+                    name="start_date"
+                    value="{{ project.start_date }}">
+
+            </td>
+
+            <td>
+
+                <input
+                    type="date"
+                    name="end_date"
+                    value="{{ project.end_date }}">
+
+            </td>
+
+            <td>
+
+                <button type="submit">
+                    Update
+                </button>
+
+                <br><br>
+
+                <a
+                    class="delete-btn"
+                    href="/project/delete/{{ project.id }}"
+                    onclick="return confirm('Delete this project?')">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </form>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% if projects|length == 0 %}
+
+<div class="empty-state">
+
+    <h3>No Projects Found</h3>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>

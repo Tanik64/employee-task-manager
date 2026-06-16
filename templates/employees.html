@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/">Employees</a>
+
+    <a href="/projects">Projects</a>
+
+    <a href="/tasks">Tasks</a>
+
+</nav>
+
+<h1>Employee Management System</h1>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Employees</h3>
+        <p>{{ employee_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Projects</h3>
+        <p>{{ project_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Tasks</h3>
+        <p>{{ task_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Completed</h3>
+        <p>{{ completed_count }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Pending</h3>
+        <p>{{ pending_count }}</p>
+    </div>
+
+</div>
+
+<!-- ADD EMPLOYEE -->
+
+<h2>Add Employee</h2>
+
+<form action="/employee/add" method="POST">
+
+    <input
+        type="text"
+        name="name"
+        placeholder="Employee Name"
+        required>
+
+    <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        required>
+
+    <input
+        type="text"
+        name="department"
+        placeholder="Department">
+
+    <input
+        type="text"
+        name="position"
+        placeholder="Position">
+
+    <button type="submit">
+        Add Employee
+    </button>
+
+</form>
+
+<!-- SEARCH -->
+
+<h2>Search Employee</h2>
+
+<form method="GET" action="/">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Employee"
+        value="{{ search }}">
+
+    <button type="submit">
+        Search
+    </button>
+
+    <a class="clear-btn" href="/">
+        Clear
+    </a>
+
+</form>
+
+<!-- EMPLOYEE TABLE -->
+
+<h2>Employee List</h2>
+
+<table>
+
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Department</th>
+        <th>Position</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for employee in employees %}
+
+    <tr>
+
+        <form
+            action="/employee/edit/{{ employee.id }}"
+            method="POST">
+
+            <td>
+                {{ employee.id }}
+            </td>
+
+            <td>
+
+                <a class="employee-link"
+                   href="/employee/{{ employee.id }}">
+
+                    View Details
+
+                </a>
+
+                <br><br>
+
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ employee.name }}"
+                    required>
+
+            </td>
+
+            <td>
+
+                <input
+                    type="email"
+                    name="email"
+                    value="{{ employee.email }}"
+                    required>
+
+            </td>
+
+            <td>
+
+                <input
+                    type="text"
+                    name="department"
+                    value="{{ employee.department }}">
+
+            </td>
+
+            <td>
+
+                <input
+                    type="text"
+                    name="position"
+                    value="{{ employee.position }}">
+
+            </td>
+
+            <td>
+
+                <button type="submit">
+                    Update
+                </button>
+
+                <br><br>
+
+                <a
+                    class="delete-btn"
+                    href="/employee/delete/{{ employee.id }}"
+                    onclick="return confirm('Delete this employee?')">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </form>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% if employees|length == 0 %}
+
+<div class="empty-state">
+
+    <h3>No Employees Found</h3>
+
+</div>
+
+{% endif %}
+
+</body>
+</html>

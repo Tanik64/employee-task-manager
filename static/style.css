@@ -1,0 +1,208 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+    padding:30px;
+}
+
+/* Navigation */
+
+nav{
+    margin-bottom:25px;
+}
+
+nav a{
+    text-decoration:none;
+    background:#007bff;
+    color:white;
+    padding:10px 15px;
+    border-radius:5px;
+    margin-right:10px;
+}
+
+nav a:hover{
+    background:#0056b3;
+}
+
+/* Headings */
+
+h1{
+    margin-bottom:20px;
+    color:#333;
+}
+
+h2{
+    margin:20px 0 10px;
+    color:#444;
+}
+
+/* Dashboard */
+
+.dashboard{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+}
+
+.card{
+    background:white;
+    width:180px;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    color:#555;
+}
+
+.card p{
+    font-size:28px;
+    color:#007bff;
+    margin-top:10px;
+}
+
+/* Forms */
+
+form{
+    margin-bottom:20px;
+}
+
+input,
+select{
+    padding:10px;
+    margin:5px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#218838;
+}
+
+/* Tables */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    margin-top:10px;
+}
+
+th{
+    background:#343a40;
+    color:white;
+}
+
+th,
+td{
+    border:1px solid #ddd;
+    padding:12px;
+    text-align:left;
+}
+
+tr:nth-child(even){
+    background:#f8f9fa;
+}
+
+/* Delete Button */
+
+.delete-btn{
+    text-decoration:none;
+    background:#dc3545;
+    color:white;
+    padding:8px 12px;
+    border-radius:5px;
+}
+
+.delete-btn:hover{
+    background:#c82333;
+}
+
+/* Clear Button */
+
+.clear-btn{
+    text-decoration:none;
+    background:#6c757d;
+    color:white;
+    padding:10px 15px;
+    border-radius:5px;
+}
+
+.clear-btn:hover{
+    background:#5a6268;
+}
+
+/* Detail Pages */
+
+.details-container{
+    max-width:1000px;
+}
+
+.details-card{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.details-card p{
+    margin-top:10px;
+}
+
+/* Employee/Project Links */
+
+.employee-link{
+    text-decoration:none;
+    color:#007bff;
+    font-weight:bold;
+}
+
+.employee-link:hover{
+    text-decoration:underline;
+}
+
+/* Status Colors */
+
+.status-completed{
+    color:green;
+    font-weight:bold;
+}
+
+.status-progress{
+    color:orange;
+    font-weight:bold;
+}
+
+.status-pending{
+    color:red;
+    font-weight:bold;
+}
+
+/* Empty State */
+
+.empty-state{
+    margin-top:20px;
+    padding:20px;
+    background:white;
+    border-radius:10px;
+    text-align:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}

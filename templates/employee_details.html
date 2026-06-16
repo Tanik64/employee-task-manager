@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+
+    <a href="/">Employees</a>
+
+    <a href="/projects">Projects</a>
+
+    <a href="/tasks">Tasks</a>
+
+</nav>
+
+<div class="details-container">
+
+    <h1>Employee Details</h1>
+
+    <div class="details-card">
+
+        <h2>{{ employee.name }}</h2>
+
+        <p>
+            <strong>Email:</strong>
+            {{ employee.email }}
+        </p>
+
+        <p>
+            <strong>Department:</strong>
+            {{ employee.department }}
+        </p>
+
+        <p>
+            <strong>Position:</strong>
+            {{ employee.position }}
+        </p>
+
+    </div>
+
+    <h2>Assigned Tasks</h2>
+
+    <table>
+
+        <tr>
+            <th>Task</th>
+            <th>Project</th>
+            <th>Status</th>
+        </tr>
+
+        {% for task in tasks %}
+
+        <tr>
+
+            <td>
+                {{ task.title }}
+            </td>
+
+            <td>
+                {{ task.project_name }}
+            </td>
+
+            <td>
+
+                {% if task.status == "Completed" %}
+
+                    <span class="status-completed">
+                        Completed
+                    </span>
+
+                {% elif task.status == "In Progress" %}
+
+                    <span class="status-progress">
+                        In Progress
+                    </span>
+
+                {% else %}
+
+                    <span class="status-pending">
+                        Pending
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% if tasks|length == 0 %}
+
+    <div class="empty-state">
+
+        <h3>No Tasks Assigned</h3>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
